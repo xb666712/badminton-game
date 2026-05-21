@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双人羽毛球对战</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1 class="game-title">🏸 双人羽毛球对战</h1>
+        
+        <!-- 分数面板 -->
+        <div class="score-panel">
+            <div class="score-box player1">
+                <span class="player-name">玩家1</span>
+                <span class="score" id="score1">0</span>
+            </div>
+            <div class="vs">VS</div>
+            <div class="score-box player2">
+                <span class="player-name">玩家2</span>
+                <span class="score" id="score2">0</span>
+            </div>
+        </div>
+
+        <!-- 游戏画布 -->
+        <canvas id="gameCanvas" width="800" height="500"></canvas>
+
+        <!-- 操作提示 -->
+        <div class="controls-hint">
+            <span class="player1-hint">玩家1: W ↑ / S ↓</span>
+            <span class="space-hint">空格键: 暂停/继续</span>
+            <span class="player2-hint">玩家2: ↑ / ↓</span>
+        </div>
+
+        <!-- 开始弹窗 -->
+        <div class="overlay" id="startOverlay">
+            <div class="popup">
+                <h2>🏸 双人羽毛球对战</h2>
+                <p>游戏规则：</p>
+                <ul>
+                    <li>玩家1使用 W/S 键控制球拍</li>
+                    <li>玩家2使用 ↑/↓ 方向键控制球拍</li>
+                    <li>先得11分且领先2分者获胜</li>
+                    <li>按空格键暂停/继续游戏</li>
+                </ul>
+                <button class="start-btn" id="startBtn">开始游戏</button>
+            </div>
+        </div>
+
+        <!-- 结束弹窗 -->
+        <div class="overlay" id="endOverlay" style="display: none;">
+            <div class="popup">
+                <h2 id="winnerText">🎉 玩家X 获胜！</h2>
+                <div class="final-score">
+                    <span>最终比分: <span id="finalScore"></span></span>
+                </div>
+                <button class="start-btn" id="restartBtn">再来一局</button>
+            </div>
+        </div>
+
+        <!-- 暂停弹窗 -->
+        <div class="overlay" id="pauseOverlay" style="display: none;">
+            <div class="popup">
+                <h2>⏸️ 游戏暂停</h2>
+                <p>按空格键继续游戏</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
